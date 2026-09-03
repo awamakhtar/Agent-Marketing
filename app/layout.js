@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Africa Shopping — Agent Marketing IA",
+  title: "Africa Shopping—Agent Marketing IA",
   description: "Assistant IA marketing pour Africa Shopping",
 };
 

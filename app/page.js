@@ -234,7 +234,7 @@ export default function ChatPage() {
             ☰
           </button>
           <div className="header-titles">
-            <h1 className="title">🛍️ Africa Shopping — Agent Marketing IA</h1>
+            <h1 className="title">🛍️ Africa Shopping-Agent Marketing IA</h1>
             <p className="subtitle">Stratégie &amp; création de contenu</p>
           </div>
         </header>

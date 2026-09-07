@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const API_URL = "/api/chat";
 const STORAGE_KEY = "africa-shopping-agent-conversations";
@@ -234,7 +236,7 @@ export default function ChatPage() {
             ☰
           </button>
           <div className="header-titles">
-            <h1 className="title">🛍️ Africa Shopping-Agent Marketing IA</h1>
+            <h1 className="title">🛍️ Africa Shopping — Agent Marketing IA</h1>
             <p className="subtitle">Stratégie &amp; création de contenu</p>
           </div>
         </header>
@@ -264,7 +266,11 @@ export default function ChatPage() {
           {messages.map((m, i) => (
             <div key={i} className={`msg-row ${m.role === "user" ? "msg-row-user" : "msg-row-assistant"}`}>
               <div className={`bubble ${m.role === "user" ? "bubble-user" : "bubble-assistant"}`}>
-                {m.content}
+                {m.role === "assistant" ? (
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                ) : (
+                  m.content
+                )}
               </div>
               {m.ts && <span className="msg-time">{formatTime(m.ts)}</span>}
             </div>
@@ -462,18 +468,40 @@ export default function ChatPage() {
           max-width: 90%;
           padding: 11px 15px;
           border-radius: 14px;
-          white-space: pre-wrap;
           line-height: 1.5;
           font-size: 14.5px;
           word-break: break-word;
         }
-        .bubble-user { background: #1A3C5E; color: #fff; }
+        .bubble-user { background: #1A3C5E; color: #fff; white-space: pre-wrap; }
         .bubble-assistant {
           background: #fff;
           color: #111;
           border: 1px solid #e5e5e5;
           box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+          max-width: 96%;
+          overflow-x: auto;
         }
+        .bubble-assistant p { margin: 0 0 10px; }
+        .bubble-assistant p:last-child { margin-bottom: 0; }
+        .bubble-assistant ul, .bubble-assistant ol { margin: 0 0 10px; padding-left: 20px; }
+        .bubble-assistant strong { color: #1A3C5E; }
+        .bubble-assistant table {
+          border-collapse: collapse;
+          width: 100%;
+          margin: 8px 0 12px;
+          font-size: 13.5px;
+        }
+        .bubble-assistant th, .bubble-assistant td {
+          border: 1px solid #e0e0e0;
+          padding: 6px 10px;
+          text-align: left;
+        }
+        .bubble-assistant th {
+          background: #f4f6f8;
+          color: #1A3C5E;
+          font-weight: 600;
+        }
+        .bubble-assistant tr:nth-child(even) td { background: #fafafa; }
 
         .msg-time { font-size: 10.5px; color: #aaa; margin-top: 4px; }
 
@@ -544,7 +572,9 @@ export default function ChatPage() {
           .main { padding: 0 10px; }
           .title { font-size: 14.5px; }
           .subtitle { display: none; }
-          .bubble { max-width: 94%; font-size: 14px; padding: 10px 13px; }
+          .bubble { max-width: 96%; font-size: 14px; padding: 10px 13px; }
+          .bubble-assistant table { font-size: 12px; }
+          .bubble-assistant th, .bubble-assistant td { padding: 5px 7px; }
           .send-btn { min-width: 68px; padding: 0 14px; font-size: 13px; }
           .quick-btn { font-size: 12px; padding: 8px 12px; }
           .sidebar { width: 240px; }
